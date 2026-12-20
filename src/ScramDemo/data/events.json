@@ -1,0 +1,18 @@
+[
+  { "row": 1, "device": "D-7", "seq": 101, "deviceTime": "08:00", "path": "CELL", "arrival": "08:07", "battery": 70 },
+  { "row": 2, "device": "D-7", "seq": 102, "deviceTime": "08:05", "path": "CELL", "arrival": "08:12", "battery": 69 },
+  { "row": 3, "device": "D-7", "seq": 103, "deviceTime": "08:10", "path": "RELAY", "arrival": "08:45", "battery": 69 },
+  { "row": 4, "device": "D-7", "seq": 104, "deviceTime": "08:15", "path": "RELAY", "arrival": "08:45", "battery": 68 },
+  { "row": 5, "device": "D-7", "seq": 103, "deviceTime": "08:10", "path": "CELL", "arrival": "08:17", "battery": 69 },
+  { "row": 6, "device": "D-7", "seq": 106, "deviceTime": "08:25", "path": "CELL", "arrival": "08:32", "battery": 67 },
+  { "row": 7, "device": "D-7", "seq": 107, "deviceTime": "08:45", "path": "CELL", "arrival": "08:51", "battery": 66 },
+  { "row": 8, "device": "D-7", "seq": 108, "deviceTime": "08:50", "path": "RELAY", "arrival": "09:20", "battery": 65 },
+  { "row": 9, "device": "D-7", "seq": 112, "deviceTime": "09:10", "path": "CELL", "arrival": "09:16", "battery": 63 },
+  { "row": 10, "device": "D-9", "seq": 201, "deviceTime": "07:58", "path": "RELAY", "arrival": "08:02", "battery": 90 },
+  { "row": 11, "device": "D-9", "seq": 202, "deviceTime": "08:03", "path": "CELL", "arrival": "08:05", "battery": 90 },
+  { "row": 12, "device": "D-9", "seq": 203, "deviceTime": "08:08", "path": "CELL", "arrival": "08:10", "battery": 89 },
+  { "row": 13, "device": "D-9", "seq": 204, "deviceTime": "08:30", "path": "RELAY", "arrival": "08:40", "battery": 88 },
+  { "row": 14, "device": "D-9", "seq": 205, "deviceTime": "08:35", "path": "CELL", "arrival": "08:37", "battery": 88 },
+  { "row": 15, "device": "D-9", "seq": 205, "deviceTime": "08:35", "path": "RELAY", "arrival": "08:40", "battery": 88 },
+  { "row": 16, "device": "D-9", "seq": 206, "deviceTime": "08:40", "path": "CELL", "arrival": "08:42", "battery": 87 }
+]
