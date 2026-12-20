@@ -8,6 +8,8 @@ namespace ScramDemo;
 /// </summary>
 public static class Report
 {
+    private const int MaxListedGap = 10;
+
     public static string Render(IReadOnlyList<DeviceEvent> events)
     {
         var (kept, ignored) = Deduplicator.Apply(events);
@@ -38,8 +40,8 @@ public static class Report
         var devices = kept.Select(deviceEvent => deviceEvent.Device).Distinct().OrderBy(device => device, StringComparer.Ordinal);
         foreach (var device in devices)
         {
-            var missing = backfill.Where(backfillRequest => backfillRequest.Device == device).Select(backfillRequest => backfillRequest.Seq).ToList();
-            Line($"  {device}: {(missing.Count == 0 ? "none" : string.Join(", ", missing))}");
+            var gaps = backfill.Where(backfillRequest => backfillRequest.Device == device).Select(Describe).ToList();
+            Line($"  {device}: {(gaps.Count == 0 ? "none" : string.Join(", ", gaps))}");
         }
 
         Line();
@@ -55,6 +57,11 @@ public static class Report
 
         void Line(string text = "") => report.Append(text).Append('\n');
     }
+
+    private static string Describe(BackfillRequest backfillRequest) =>
+        backfillRequest.MissingCount <= MaxListedGap
+            ? string.Join(", ", Enumerable.Range(backfillRequest.FirstMissing, (int)backfillRequest.MissingCount))
+            : $"{backfillRequest.FirstMissing} to {backfillRequest.LastMissing} ({backfillRequest.MissingCount} missing)";
 
     private static string Time(TimeOnly t) => t.ToString("HH:mm");
 

@@ -13,7 +13,7 @@ public class EventLoaderTests
     {
         var e = Assert.Single(EventLoader.Parse(Valid));
 
-        Assert.Equal(new DeviceEvent(1, "D-1", 5, TestData.T("08:00"), EventPath.CELL, TestData.T("08:07"), 70), e);
+        Assert.Equal(new DeviceEvent(1, "D-1", 5, TestData.ParseTime("08:00"), EventPath.CELL, TestData.ParseTime("08:07"), 70), e);
     }
 
     [Fact]
@@ -31,4 +31,16 @@ public class EventLoaderTests
     [Fact]
     public void Loads_the_bundled_data_file() =>
         Assert.Equal(16, EventLoader.LoadFile(Path.Combine(AppContext.BaseDirectory, "data", "events.json")).Count);
+
+    [Fact]
+    public void Rejects_a_null_device() =>
+        Assert.Throws<JsonException>(() => EventLoader.Parse(Valid.Replace("\"D-1\"", "null")));
+
+    [Fact]
+    public void Rejects_an_empty_device() =>
+        Assert.Throws<JsonException>(() => EventLoader.Parse(Valid.Replace("\"D-1\"", "\"  \"")));
+
+    [Fact]
+    public void Rejects_a_null_entry() =>
+        Assert.Throws<JsonException>(() => EventLoader.Parse("[null]"));
 }

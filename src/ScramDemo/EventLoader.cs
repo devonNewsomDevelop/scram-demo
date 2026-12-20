@@ -4,14 +4,27 @@ using System.Text.Json.Serialization;
 
 namespace ScramDemo;
 
-// Parses JSON data into DeviceEvents from a given JSON file.
+/// <summary>
+/// Parses JSON data into DeviceEvents from a given JSON file.
+/// </summary>
 public static class EventLoader
 {
     public static IReadOnlyList<DeviceEvent> LoadFile(string path) => Parse(File.ReadAllText(path));
 
-    public static IReadOnlyList<DeviceEvent> Parse(string json) =>
-        JsonSerializer.Deserialize<List<DeviceEvent>>(json, CreateOptions())
-        ?? throw new JsonException("Event file is empty.");
+    public static IReadOnlyList<DeviceEvent> Parse(string json)
+    {
+        var events = JsonSerializer.Deserialize<List<DeviceEvent>>(json, CreateOptions())
+            ?? throw new JsonException("Event file is empty.");
+
+        if (events.Any(deviceEvent => deviceEvent is null))
+            throw new JsonException("The event list contains a null entry.");
+
+        var blankDevice = events.FirstOrDefault(deviceEvent => string.IsNullOrWhiteSpace(deviceEvent.Device));
+        if (blankDevice is not null)
+            throw new JsonException($"Row {blankDevice.Row} has an empty device.");
+
+        return events;
+    }
 
     private static JsonSerializerOptions CreateOptions()
     {
@@ -19,6 +32,7 @@ public static class EventLoader
         {
             PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
             RespectRequiredConstructorParameters = true,
+            RespectNullableAnnotations = true,
             UnmappedMemberHandling = JsonUnmappedMemberHandling.Disallow
         };
         // Allows for CELL and RELAY enums

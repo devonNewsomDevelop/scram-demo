@@ -1,8 +1,13 @@
 namespace ScramDemo.Tests;
 
+/// <summary>
+/// This test is not something I would typically allow AI to add, at least not this way. 
+/// Feels too hard-coded, any adjustments to the report format would fail this test. 
+/// You may be wondering why I am leaving it here - I want to prove I am reading my tests!
+/// </summary>
 public class EndToEndTests
 {
-    private const string Expected = """
+  private const string Expected = """
         DUPLICATES IGNORED
           row 3: D-7 seq 103 RELAY arrived 08:45
           row 15: D-9 seq 205 RELAY arrived 08:40
@@ -34,11 +39,11 @@ public class EndToEndTests
 
         """;
 
-    [Fact]
-    public void The_provided_data_produces_the_expected_report()
-    {
-        var events = EventLoader.LoadFile(Path.Combine(AppContext.BaseDirectory, "data", "events.json"));
+  [Fact]
+  public void The_provided_data_produces_the_expected_report()
+  {
+    var events = EventLoader.LoadFile(Path.Combine(AppContext.BaseDirectory, "data", "events.json"));
 
-        Assert.Equal(Expected.ReplaceLineEndings("\n"), Report.Render(events));
-    }
+    Assert.Equal(Expected.ReplaceLineEndings("\n"), Report.Render(events));
+  }
 }

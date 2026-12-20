@@ -13,7 +13,7 @@ public class ClockCorrectorTests
         var result = ClockCorrector.Apply([Cell(1, "D-1", 1, "08:00", "08:07")]);
 
         Assert.Equal(TimeSpan.FromMinutes(7), result[0].Offset);
-        Assert.Equal(T("08:07"), result[0].Corrected);
+        Assert.Equal(ParseTime("08:07"), result[0].Corrected);
     }
 
     [Fact]
@@ -24,7 +24,7 @@ public class ClockCorrectorTests
             Cell(2, "D-1", 2, "08:03", "08:05")]);
 
         Assert.Equal(TimeSpan.Zero, For(result, 1).Offset);
-        Assert.Equal(T("07:58"), For(result, 1).Corrected);
+        Assert.Equal(ParseTime("07:58"), For(result, 1).Corrected);
     }
 
     [Fact]
@@ -36,7 +36,7 @@ public class ClockCorrectorTests
             Relay(3, "D-1", 5, "08:20", "08:40")]);
 
         Assert.Equal(TimeSpan.FromMinutes(15), For(result, 5).Offset);
-        Assert.Equal(T("08:35"), For(result, 5).Corrected);
+        Assert.Equal(ParseTime("08:35"), For(result, 5).Corrected);
     }
 
     [Fact]
@@ -44,7 +44,7 @@ public class ClockCorrectorTests
     {
         var result = ClockCorrector.Apply([
             Cell(1, "D-1", 1, "08:00", "08:10"),
-            Relay(2, "D-1", 2, "08:20", "08:10")]);
+            Relay(2, "D-1", 2, "08:05", "08:10")]);
 
         Assert.Equal(TimeSpan.FromMinutes(10), For(result, 2).Offset);
     }
@@ -57,7 +57,7 @@ public class ClockCorrectorTests
             Cell(2, "D-1", 2, "08:05", "08:20")]);
 
         Assert.Equal(TimeSpan.Zero, For(result, 1).Offset);
-        Assert.Equal(T("08:00"), For(result, 1).Corrected);
+        Assert.Equal(ParseTime("08:00"), For(result, 1).Corrected);
     }
 
     [Fact]
@@ -79,7 +79,7 @@ public class ClockCorrectorTests
             Relay(3, "D-1", 3, "08:50", "09:20")]);
 
         Assert.Equal(TimeSpan.FromMinutes(6), For(result, 3).Offset);
-        Assert.Equal(T("08:56"), For(result, 3).Corrected);
+        Assert.Equal(ParseTime("08:56"), For(result, 3).Corrected);
     }
 
     [Fact]
@@ -88,7 +88,7 @@ public class ClockCorrectorTests
         var result = ClockCorrector.Apply([Cell(1, "D-1", 1, "08:10", "08:05")]);
 
         Assert.Equal(TimeSpan.FromMinutes(-5), result[0].Offset);
-        Assert.Equal(T("08:05"), result[0].Corrected);
+        Assert.Equal(ParseTime("08:05"), result[0].Corrected);
     }
 
     [Fact]
@@ -111,7 +111,7 @@ public class ClockCorrectorTests
         var result = ClockCorrector.Apply([Cell(1, "D-1", 1, "23:58", "00:03")]);
 
         Assert.Equal(TimeSpan.FromMinutes(5), result[0].Offset);
-        Assert.Equal(T("00:03"), result[0].Corrected);
+        Assert.Equal(ParseTime("00:03"), result[0].Corrected);
     }
 
     [Fact]
@@ -122,7 +122,7 @@ public class ClockCorrectorTests
             Relay(2, "D-1", 2, "23:55", "00:10")]);
 
         Assert.Equal(TimeSpan.FromMinutes(9), For(result, 2).Offset);
-        Assert.Equal(T("00:04"), For(result, 2).Corrected);
+        Assert.Equal(ParseTime("00:04"), For(result, 2).Corrected);
     }
 
     [Fact]
@@ -145,7 +145,7 @@ public class ClockCorrectorTests
             Relay(3, "D-1", 3, "08:07", "08:10")]);
 
         Assert.Equal(TimeSpan.FromMinutes(5), For(result, 3).Offset);
-        Assert.Equal(T("08:12"), For(result, 3).Corrected);
+        Assert.Equal(ParseTime("08:12"), For(result, 3).Corrected);
     }
 
     [Fact]

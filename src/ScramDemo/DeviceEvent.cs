@@ -17,6 +17,9 @@ public sealed record DeviceEvent(
 
 public sealed record CorrectedEvent(DeviceEvent Event, TimeSpan Offset, TimeOnly Corrected);
 
-public sealed record BackfillRequest(string Device, int Seq);
+public sealed record BackfillRequest(string Device, int FirstMissing, int LastMissing)
+{
+    public long MissingCount => (long)LastMissing - FirstMissing + 1;
+}
 
 public sealed record MissedCheckIn(string Device, int PreviousSeq, int NextSeq, TimeOnly PreviousCorrected, TimeOnly NextCorrected, TimeOnly RaisedAt);
