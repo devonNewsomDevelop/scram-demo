@@ -98,3 +98,29 @@ dotnet test --logger "console;verbosity=detailed"
 - **Backfill** reports only numbers missing between a device's lowest and highest sequence number. Nothing before the lowest or after the highest is requested. For example, our sequences are 100 -> onward and 200 -> onward, meaning we wouldn't want to detect a missing sequence for anything below 100 / 200. 
 - **Missed check-in:** "more than 15 minutes" is strict, so a gap of exactly 15 minutes does not alert. A negative gap (a higher sequence number with an earlier corrected time) does not alert. This isn't in the test data but Claude caught it as an edge case, so throwing this in here just to be clear. 
 - **Missed check-in pt 2:** "Missed check-in:using corrected times in sequence order" this accounts for a missing sequence. If we have SEQ 3 and SEQ 5 with no SEQ 4, SEQ 3 and 5 are paired and compared instead. 
+
+## Time spent
+Total time spent actually developing the code is around 90 minutes total. Editing another 30. Most of time was spent creating the design for Claude Code and then correcting issues with it after.
+
+## Scalability
+This is a very small, quick process that would easily churn through hundreds of thousands of devices without issue. This could easily be used in a service bus as a message consumer or some sort of event hub. Partition amount would need to be decided by load testing, but it wouldn't take very many.
+
+Each partition could handle a set of devices that always hash to that partion. Again, you'd want to start small first and see how it goes with load testing. If you have a much larger production set than reasonably testable, you'd want to overshoot for the intiial testing and scale back.
+
+## Late events
+
+Most of the handling for late events are already handled due to the nature of this program since sequencing and timing data will remain regardless of when the event arrives. The only exception is that late events may cause a false check-in alert if it was late enough. This would need to be something accounted for with further design in a real setting. Anything very late would be dead-lettered for historical auditing purposes and in the context of this company this would be very important. 
+
+## Restarting
+A consumer should only fully commit the partion after it finalizes the state and output. This way replaying is harmless since anything new would be seen as a duplicate. 
+
+## Monitoring
+These events would be easy to monitor with the current system. Measuring throughput and latency would be trivial.
+
+## LLM-baed feature that could help operators with this data
+This type of data could easily be analyzed by an LLM to quickly summarize mass reports of information and, if metrics were added as mentioned in monitoring and scalability, this too would not be hard to achieve. You would want to first run this yourself to form a context for the LLM to understand what is useful and what isn't, but overall the LLM would likely find the data easy to work with. 
+
+## Suggestion or rejection
+The entire way Claude Code tried to approach writing the report made my eyes bleed. I changed it to something a lot more readable.
+As well as that, in most of the classes I made tweaks to the structure and had the LLM replace all aliased variables (x ->) with meaningful variables,
+or I did it by hand depending on the scale. I also changed the flow of how CheckInMonitor works, because its first implementation was some hard-to-read spaghetti. 
